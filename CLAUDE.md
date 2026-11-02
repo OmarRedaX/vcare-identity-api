@@ -9,8 +9,11 @@ is **self-contained** — you do not need another repo's CLAUDE.md to follow it.
 - **Citing this file:** always cite sections **by name** (e.g. "CLAUDE.md → Security rules"), never by number.
 - **Architect trigger:** when the user says **"let's system design"** (or runs `/system-design <topic>`), run the `/system-design` command inline — see "Architect mode — /system-design".
 
-> Status: AI setup only — **no application code exists yet**. Modules are created through the workflow
-> (`/system-design` → `/brainstorm` → … → `/update-docs`). Do not scaffold `src/` outside that workflow.
+> Status: **all planned modules built** (as of 2026-11-02). Built modules: `foundation`, `auth`, `users`,
+> `service-auth`, `internal-users` (the whole PRD §14 Identity surface plus the outbox worker). Deferred, not MVP:
+> admin MFA, PII erasure, admin provisioning CLI, email change, events (`docs/architecture/future.md`).
+> Modules are created through the workflow (`/system-design` → `/brainstorm` → … → `/update-docs`). Do not scaffold
+> `src/` outside that workflow.
 
 When a rule here conflicts with your defaults, **this file wins**. When a rule here conflicts with
 `contracts/openapi.yaml`, **the contract wins** and this file or the spec is stale — flag it.

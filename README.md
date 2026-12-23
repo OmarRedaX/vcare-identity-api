@@ -7,20 +7,18 @@ Owns **who someone is and whether they may act**: accounts, authentication, shor
 rotating refresh tokens, sessions, email verification, password management, account status, and service
 tokens for service-to-service auth.
 
-> **Status: foundation and auth built — `users` next.** On top of the foundation (Express 5 on a public and
-> an internal listener, config, DI, errors, logging, request ids, validation, Knex, Redis, idempotency, rate
-> limiting, graceful shutdown, health probes, Docker, CI) the whole public **auth** surface is in: email-first
-> registration with a 6-digit code, login, rotating refresh sessions with reuse detection and a grace window,
-> logout, password change / forgot / reset (typed code, ADR 0017), own profile, and JWKS — EdDSA tokens via
-> `jose`, argon2id behind a bounded semaphore, deny-by-default `authorize`, plus the outbox worker (email via
-> Resend or a local capture adapter) and retention purges. Five migrations: `users`, `refresh_tokens`,
-> `password_resets`, `registration_challenges`, `outbox_jobs`.
-> `npm test`: 51 suites / 491 tests pass (2026-10-05).
+> **Status: all planned modules are built** — `foundation`, `auth`, `users`, `service-auth`, `internal-users`,
+> plus the outbox worker. The public surface covers email-first registration with a 6-digit code, login, rotating
+> refresh sessions with reuse detection, password change and reset, own profile, admin user management, and JWKS.
+> The internal surface covers service tokens (client credentials), batch profile lookup, notification contacts, and
+> the doctor status route Care calls. EdDSA tokens via `jose`, argon2id behind a bounded semaphore,
+> deny-by-default `authorize`.
 >
-> **Open:** the `users` module (admin user management, status changes) and all of `/internal/*` (service
-> tokens, batch lookup — Epic B) are not built. The foundation review
-> ([`docs/foundation/reviews/`](./docs/foundation/reviews/)) has 19 open findings — 1 High (idempotency stores
-> a `429` as completed), 5 Medium, 9 Low, 2 docs.
+> **Verified 2026-12-23:** typecheck and lint clean, `npm test` 65 suites / 807 tests pass. Integration tests run in
+> CI and were not re-run locally for this update.
+>
+> **Deferred, not MVP:** admin MFA, PII erasure, an admin provisioning CLI, email change, and events — see
+> [`docs/architecture/future.md`](./docs/architecture/future.md). Nothing is deployed yet.
 
 ## Stack
 
@@ -85,10 +83,10 @@ docker compose -f docker-compose.test.yml down -v
 | [docs/INDEX.md](./docs/INDEX.md) | service docs router (architecture, runbook, quickstart, ADRs) |
 | [contracts/openapi.yaml](./contracts/openapi.yaml) | the HTTP API — source of truth |
 | [docs/architecture/](./docs/architecture/) | overview, api, auth-tokens, data-model, infrastructure, deployment, capacity, design-baseline |
-| [docs/adr/](./docs/adr/) | service-level decisions (0001–0017) |
-| [docs/foundation/](./docs/foundation/) | the foundation module: brainstorm, spec, task list, manual QA, open review |
+| [docs/adr/](./docs/adr/) | service-level decisions (0001–0025) |
+| [docs/foundation/](./docs/foundation/) | the foundation module: brainstorm, spec, task list, manual QA |
 | [docs/auth/](./docs/auth/) | the auth module: brainstorm, spec, and task list |
-| [docs/users/](./docs/users/) | the users module (next): brainstorm and draft task list |
+| [docs/users/](./docs/users/) · [docs/service-auth/](./docs/service-auth/) · [docs/internal-users/](./docs/internal-users/) | the other modules: specs, task lists, manual QA |
 
 Platform-wide docs (overview, deployment, capacity, integration, data ownership) live only in the hub —
 see hub [ADR 0008](https://github.com/OmarRedaX/Vcare/blob/main/adr/0008-doc-placement-by-scope.md).

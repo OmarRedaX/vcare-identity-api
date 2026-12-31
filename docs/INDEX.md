@@ -2,8 +2,8 @@
 title: Identity Service — Docs Index
 owner: identity-team
 service: identity-service
-status: draft
-last_verified: 2026-10-12
+status: ready
+last_verified: 2026-11-02
 tags: [index, router, identity]
 related: [service-card, system-design, runbook, quickstart]
 ---
@@ -14,7 +14,7 @@ related: [service-card, system-design, runbook, quickstart]
 is the Diátaxis type — a label over the docs, not a folder tree. Binding rules live in `CLAUDE.md`
 (cite sections by name, e.g. "CLAUDE.md → Security rules").
 
-> Status (2026-10-08): `service-auth` is built too (`POST /internal/auth/token`, the service guard and `service` policy
+> Status (2026-11-02): all planned modules are built; nothing is left for the MVP. Earlier status (2026-10-08): `service-auth` is built too (`POST /internal/auth/token`, the service guard and `service` policy
 > kind, `service_clients`, provisioning/seed scripts; tested, QA'd, reviewed; see [service-auth/tasks.md](./service-auth/tasks.md));
 > `internal-users` is built as well (`GET /internal/users`, `GET /internal/users/contacts`, `PATCH /internal/users/{id}/status`; doctor targets only, ADR 0025; tested, QA'd, reviewed with the docs findings resolved; see [internal-users/tasks.md](./internal-users/tasks.md)). Earlier status (2026-10-07): the `foundation`, `auth` and `users` modules are built — the skeleton, both listeners, health
 > probes, the cross-cutting `src/lib/` pieces, and the whole public auth surface (registration, login, refresh
